@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Magemagic_SalesCountdown::css/countdown.css"/>
+    </head>
+    <body>
+        <referenceContainer name="after.body.start">
+            <block class="Magemagic\SalesCountdown\Block\Banner"
+                   name="magemagic.countdown.banner"
+                   template="Magemagic_SalesCountdown::banner.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,43 @@
+<?php
+/**
+ * Magemagic_SalesCountdown
+ *
+ * @var \Magemagic\SalesCountdown\Block\Product\Timer $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+declare(strict_types=1);
+
+if (!$block->isEnabled()) {
+    return;
+}
+?>
+<div class="mgcd mgcd--product"
+     data-mage-init='<?= $escaper->escapeHtmlAttr($block->getJsonConfig()) ?>'>
+    <?php if ($block->getLabel() !== ''): ?>
+        <span class="mgcd__title"><?= $escaper->escapeHtml($block->getLabel()) ?></span>
+    <?php endif; ?>
+
+    <div class="mgcd__clock">
+        <span class="mgcd__unit">
+            <span class="mgcd__value" data-mgcd-part="days">00</span>
+            <span class="mgcd__label"><?= $escaper->escapeHtml(__('Days')) ?></span>
+        </span>
+        <span class="mgcd__sep">:</span>
+        <span class="mgcd__unit">
+            <span class="mgcd__value" data-mgcd-part="hours">00</span>
+            <span class="mgcd__label"><?= $escaper->escapeHtml(__('Hrs')) ?></span>
+        </span>
+        <span class="mgcd__sep">:</span>
+        <span class="mgcd__unit">
+            <span class="mgcd__value" data-mgcd-part="minutes">00</span>
+            <span class="mgcd__label"><?= $escaper->escapeHtml(__('Min')) ?></span>
+        </span>
+        <span class="mgcd__sep">:</span>
+        <span class="mgcd__unit">
+            <span class="mgcd__value" data-mgcd-part="seconds">00</span>
+            <span class="mgcd__label"><?= $escaper->escapeHtml(__('Sec')) ?></span>
+        </span>
+    </div>
+
+    <div class="mgcd__expired" style="display:none"></div>
+</div>

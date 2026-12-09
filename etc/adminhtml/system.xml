@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="magemagic" translate="label" sortOrder="400">
+            <label>Magemagic</label>
+        </tab>
+        <section id="magemagic_countdown" translate="label" type="text" sortOrder="30"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Sales Countdown Timer</label>
+            <tab>magemagic</tab>
+            <resource>Magemagic_SalesCountdown::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Countdown Timer</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+
+            <group id="banner" translate="label comment" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Promo Banner (site-wide)</label>
+                <comment>A countdown bar shown at the top of every page until the end date.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Banner</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="end_date" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>End Date</label>
+                    <comment>Format: YYYY-MM-DD HH:MM:SS (store time zone). Example: 2026-12-31 23:59:59</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="link_text" translate="label" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link Text</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="link_url" translate="label comment" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link URL</label>
+                    <comment>Relative (e.g. sale.html) or absolute URL. Leave empty for no button.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="expired_message" translate="label" type="text" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Expired Message</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="hide_on_expire" translate="label comment" type="select" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hide Banner When Expired</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>If yes, the banner disappears after the end date instead of showing the message.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="background_color" translate="label" type="text" sortOrder="80"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Background Color</label>
+                    <comment>CSS color, e.g. #d32f2f</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="text_color" translate="label" type="text" sortOrder="90"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Text Color</label>
+                    <comment>CSS color, e.g. #ffffff</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+
+            <group id="product_page" translate="label comment" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Product Page Sale Timer</label>
+                <comment>Automatically shown on products that have a special price with an end date (special_to_date) in the future.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable on Product Pages</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="label" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Label</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="expired_message" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Expired Message</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

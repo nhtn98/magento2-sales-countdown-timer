@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <magemagic_countdown>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <banner>
+                <enabled>0</enabled>
+                <title>Flash Sale ends in</title>
+                <end_date/>
+                <link_text>Shop now</link_text>
+                <link_url/>
+                <expired_message>This offer has ended.</expired_message>
+                <hide_on_expire>0</hide_on_expire>
+                <background_color>#d32f2f</background_color>
+                <text_color>#ffffff</text_color>
+            </banner>
+            <product_page>
+                <enabled>1</enabled>
+                <label>Hurry! Sale ends in</label>
+                <expired_message>Offer ended</expired_message>
+            </product_page>
+        </magemagic_countdown>
+    </default>
+</config>

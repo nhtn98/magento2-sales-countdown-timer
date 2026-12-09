@@ -1,0 +1,144 @@
+/**
+ * Magemagic_SalesCountdown
+ */
+
+.mgcd__clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mgcd__unit {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+}
+
+.mgcd__value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.mgcd__label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.8;
+}
+
+.mgcd__sep {
+    font-weight: 700;
+    opacity: 0.6;
+    align-self: flex-start;
+}
+
+/* ------------------------------------------------------------------ */
+/* Site-wide banner                                                    */
+/* ------------------------------------------------------------------ */
+
+.mgcd--banner {
+    width: 100%;
+    padding: 10px 16px;
+    text-align: center;
+}
+
+.mgcd--banner .mgcd__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.mgcd--banner .mgcd__title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.mgcd--banner .mgcd__value {
+    font-size: 20px;
+}
+
+.mgcd--banner .mgcd__sep {
+    font-size: 18px;
+}
+
+.mgcd--banner .mgcd__link {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.mgcd--banner .mgcd__link:hover {
+    background: rgba(255, 255, 255, 0.32);
+    text-decoration: none;
+    color: inherit;
+}
+
+.mgcd--banner .mgcd__expired {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ */
+/* Product page timer                                                  */
+/* ------------------------------------------------------------------ */
+
+.mgcd--product {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 14px 0 18px;
+    padding: 10px 16px;
+    border: 1px solid #f0c9c9;
+    border-radius: 6px;
+    background: #fff5f5;
+    color: #b02020;
+}
+
+.mgcd--product .mgcd__title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.mgcd--product .mgcd__value {
+    font-size: 22px;
+}
+
+.mgcd--product .mgcd__unit {
+    min-width: 34px;
+}
+
+.mgcd--product .mgcd__sep {
+    font-size: 20px;
+}
+
+.mgcd--product .mgcd__expired {
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .mgcd--banner .mgcd__title {
+        font-size: 14px;
+    }
+
+    .mgcd--banner .mgcd__value {
+        font-size: 17px;
+    }
+
+    .mgcd--product .mgcd__value {
+        font-size: 19px;
+    }
+}

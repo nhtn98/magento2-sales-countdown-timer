@@ -1,0 +1,54 @@
+<?php
+/**
+ * Magemagic_SalesCountdown
+ *
+ * @var \Magemagic\SalesCountdown\Block\Banner $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+declare(strict_types=1);
+
+if (!$block->isEnabled()) {
+    return;
+}
+$linkUrl = $block->getLinkUrl();
+$linkText = $block->getLinkText();
+?>
+<div class="mgcd mgcd--banner"
+     style="background:<?= $escaper->escapeHtmlAttr($block->getBackgroundColor()) ?>;color:<?= $escaper->escapeHtmlAttr($block->getTextColor()) ?>"
+     data-mage-init='<?= $escaper->escapeHtmlAttr($block->getJsonConfig()) ?>'>
+    <div class="mgcd__inner">
+        <?php if ($block->getTitle() !== ''): ?>
+            <span class="mgcd__title"><?= $escaper->escapeHtml($block->getTitle()) ?></span>
+        <?php endif; ?>
+
+        <div class="mgcd__clock">
+            <span class="mgcd__unit">
+                <span class="mgcd__value" data-mgcd-part="days">00</span>
+                <span class="mgcd__label"><?= $escaper->escapeHtml(__('Days')) ?></span>
+            </span>
+            <span class="mgcd__sep">:</span>
+            <span class="mgcd__unit">
+                <span class="mgcd__value" data-mgcd-part="hours">00</span>
+                <span class="mgcd__label"><?= $escaper->escapeHtml(__('Hrs')) ?></span>
+            </span>
+            <span class="mgcd__sep">:</span>
+            <span class="mgcd__unit">
+                <span class="mgcd__value" data-mgcd-part="minutes">00</span>
+                <span class="mgcd__label"><?= $escaper->escapeHtml(__('Min')) ?></span>
+            </span>
+            <span class="mgcd__sep">:</span>
+            <span class="mgcd__unit">
+                <span class="mgcd__value" data-mgcd-part="seconds">00</span>
+                <span class="mgcd__label"><?= $escaper->escapeHtml(__('Sec')) ?></span>
+            </span>
+        </div>
+
+        <div class="mgcd__expired" style="display:none"></div>
+
+        <?php if ($linkUrl !== '' && $linkText !== ''): ?>
+            <a class="mgcd__link" href="<?= $escaper->escapeUrl($linkUrl) ?>">
+                <?= $escaper->escapeHtml($linkText) ?>
+            </a>
+        <?php endif; ?>
+    </div>
+</div>
