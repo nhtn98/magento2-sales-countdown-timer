@@ -2,7 +2,7 @@
     "name": "magemagic/module-sales-countdown-timer",
     "description": "Sales Countdown Timer for Magento 2: a site-wide promo countdown banner plus an automatic sale timer on product pages that counts down to the product's special-price end date.",
     "type": "magento2-module",
-    "license": "proprietary",
+    "license": "MIT",
     "keywords": [
         "magento2",
         "countdown",
